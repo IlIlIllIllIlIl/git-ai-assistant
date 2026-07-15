@@ -7,27 +7,10 @@ import * as vscode from 'vscode';
 import { exec } from "child_process";
 import { promisify } from "util";
 
+import { getRepository, getStagedDiff } from "./git";
+import { buildPrompt } from "./prompt";
+
 const execAsync = promisify(exec);
-
-interface GitExtension {
-	getAPI(version: 1): GitAPI;
-}
-
-interface GitAPI {
-	repositories: Repository[];
-}
-
-interface Change {
-	uri: vscode.Uri;
-}
-
-interface Repository {
-	rootUri: vscode.Uri;
-	state: {
-		indexChanges: Change[];
-		workingTreeChanges: Change[];
-	};
-}
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
@@ -43,38 +26,14 @@ export function activate(context: vscode.ExtensionContext) {
 	const disposable = vscode.commands.registerCommand(
 		'git-ai-commit.generateCommit',
 		async () => {
-			const gitExtension =
-				vscode.extensions.getExtension<GitExtension>("vscode.git");
-
-			if (!gitExtension) {
-				vscode.window.showErrorMessage("Git extension not found.");
-				return;
-			}
-
-			const git = gitExtension.isActive
-				? gitExtension.exports
-				: await gitExtension.activate();
-
-			const api = git.getAPI(1);
-
-			if (api.repositories.length === 0) {
-				vscode.window.showInformationMessage(
-					"No Git repository found."
-				);
-				return;
-			}
-
-			const repository = api.repositories[0];
-
 			try {
-				const { stdout } = await execAsync(
-					"git diff --cached",
-					{
-						cwd: repository.rootUri.fsPath
-					}
-				);
+				const repository = await getRepository();
+				const diff = await getStagedDiff(repository);
+				const prompt = buildPrompt(diff);
 
-				if (!stdout.trim()) {
+				console.log(prompt);
+
+				if (!diff.trim()) {
 					vscode.window.showInformationMessage(
 						"No staged changes."
 					);
@@ -82,17 +41,17 @@ export function activate(context: vscode.ExtensionContext) {
 				}
 
 				vscode.window.showInformationMessage(
-					`Diff length: ${stdout.length} characters`
+					`Diff length: ${diff.length} characters`
 				);
 
-				console.log(stdout);
+				console.log(diff);
 
 			} catch (error) {
 				vscode.window.showErrorMessage(
-					"Failed to read git diff."
+					error instanceof Error
+						? error.message
+						: "Unknown error"
 				);
-
-				console.error(error);
 			}
 		}
 	);
