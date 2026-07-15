@@ -58,6 +58,11 @@
             "ollama"
           ],
           "markdownDescription": "AI provider used to generate commit messages."
+        },
+        "aiCommit.askAdditionalInstructions": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Ask for additional instructions before generating AI output."
         }
       }
     }

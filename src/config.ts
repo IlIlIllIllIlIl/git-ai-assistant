@@ -1,13 +1,18 @@
 import * as vscode from "vscode";
 
-export function getCustomPrompt(): string {
-    const config = vscode.workspace.getConfiguration("aiCommit");
+const config = () => vscode.workspace.getConfiguration("aiCommit");
 
-    return config.get<string>("customPrompt", "");
+export function getCustomPrompt(): string {
+    return config().get<string>("customPrompt", "");
 }
 
 export function getProvider(): string {
-    const config = vscode.workspace.getConfiguration("aiCommit");
+    return config().get<string>("provider", "gemini");
+}
 
-    return config.get<string>("provider", "gemini");
+export function shouldAskAdditionalInstructions(): boolean {
+    return config().get<boolean>(
+        "askAdditionalInstructions",
+        false
+    );
 }

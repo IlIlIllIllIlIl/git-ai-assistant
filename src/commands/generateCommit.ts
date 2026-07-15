@@ -1,7 +1,11 @@
 import * as vscode from "vscode";
 
 import { createProvider } from "../ai/factory";
-import { getCustomPrompt, getProvider } from "../config";
+import {
+    getCustomPrompt,
+    getProvider,
+    shouldAskAdditionalInstructions,
+} from "../config";
 import { preprocessDiff } from "../diff";
 import { getRepository, getStagedDiff } from "../git";
 import { buildPrompt } from "../prompt";
@@ -45,23 +49,46 @@ export function registerGenerateCommitCommand(
 
                         const customPrompt = getCustomPrompt();
 
+                        let runtimePrompt = "";
+
+                        if (shouldAskAdditionalInstructions()) {
+                            runtimePrompt =
+                                (await vscode.window.showInputBox({
+                                    title: "Additional Instructions",
+                                    prompt: "Optional instructions for this generation only.",
+                                    placeHolder: "e.g. Write in Korean, Use Gitmoji, Keep it short...",
+                                    ignoreFocusOut: true,
+                                })) ?? "";
+                        }
+
+                        const finalPrompt = [
+                            customPrompt,
+                            runtimePrompt,
+                        ]
+                            .filter(Boolean)
+                            .join("\n");
+
                         const prompt = buildPrompt(
                             processedDiff,
-                            customPrompt
+                            finalPrompt
                         );
 
                         const providerName = getProvider();
 
-                        const apiKey = await getApiKey(
-                            context,
-                            providerName
-                        );
+                        let apiKey = "";
 
-                        if (!apiKey) {
-                            vscode.window.showErrorMessage(
-                                `API Key for ${providerName} is not set.`
-                            );
-                            return;
+                        if (providerName !== "ollama") {
+                            apiKey = await getApiKey(
+                                context,
+                                providerName
+                            ) ?? "";
+
+                            if (!apiKey) {
+                                vscode.window.showErrorMessage(
+                                    `API Key for ${providerName} is not set.`
+                                );
+                                return;
+                            }
                         }
 
                         progress.report({
