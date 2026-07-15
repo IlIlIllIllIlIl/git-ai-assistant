@@ -18,6 +18,11 @@ export interface Change {
 
 export interface Repository {
     rootUri: vscode.Uri;
+
+    inputBox: {
+        value: string;
+    };
+
     state: {
         indexChanges: Change[];
         workingTreeChanges: Change[];
