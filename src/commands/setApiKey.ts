@@ -1,6 +1,7 @@
 import * as vscode from "vscode";
 
 import { saveApiKey } from "../secret";
+import { getProvider } from "../config";
 
 export function registerSetApiKeyCommand(
     context: vscode.ExtensionContext
@@ -19,7 +20,13 @@ export function registerSetApiKeyCommand(
                 return;
             }
 
-            await saveApiKey(context, apiKey);
+            const provider = getProvider();
+
+            await saveApiKey(
+                context,
+                provider,
+                apiKey
+            );
 
             vscode.window.showInformationMessage(
                 "API Key saved."

@@ -1,14 +1,12 @@
 import * as vscode from "vscode";
 
-import { GeminiProvider } from "../ai/gemini";
+import { createProvider } from "../ai/factory";
+import { getCustomPrompt, getProvider } from "../config";
 import { preprocessDiff } from "../diff";
 import { getRepository, getStagedDiff } from "../git";
 import { buildPrompt } from "../prompt";
 import { sanitizeCommitMessage } from "../sanitize";
 import { getApiKey } from "../secret";
-import { getCustomPrompt } from "../config";
-import { createProvider } from "../ai/factory";
-import { getProvider } from "../config";
 
 export function registerGenerateCommitCommand(
     context: vscode.ExtensionContext
@@ -52,11 +50,16 @@ export function registerGenerateCommitCommand(
                             customPrompt
                         );
 
-                        const apiKey = await getApiKey(context);
+                        const providerName = getProvider();
+
+                        const apiKey = await getApiKey(
+                            context,
+                            providerName
+                        );
 
                         if (!apiKey) {
                             vscode.window.showErrorMessage(
-                                "Gemini API Key is not set."
+                                `API Key for ${providerName} is not set.`
                             );
                             return;
                         }
@@ -64,8 +67,6 @@ export function registerGenerateCommitCommand(
                         progress.report({
                             message: "Generating commit message..."
                         });
-
-                        const providerName = getProvider();
 
                         const provider = createProvider(
                             providerName,
@@ -87,7 +88,6 @@ export function registerGenerateCommitCommand(
                         vscode.window.showInformationMessage(
                             "Commit message generated."
                         );
-
                     } catch (error) {
                         vscode.window.showErrorMessage(
                             error instanceof Error
