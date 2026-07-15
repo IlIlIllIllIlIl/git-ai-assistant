@@ -12,27 +12,37 @@
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
-  "commands": [
-    {
-      "command": "git-ai-commit.generateCommit",
-      "title": "AI: Generate Commit Message",
-      "icon": "$(sparkle)"
-    },
-    {
-      "command": "git-ai-commit.setApiKey",
-      "title": "AI: Set AI API Key"
-    }
-  ],
-  "menus": {
-    "scm/title": [
+    "commands": [
       {
         "command": "git-ai-commit.generateCommit",
-        "when": "scmProvider == git",
-        "group": "navigation"
+        "title": "AI: Generate Commit Message",
+        "icon": "$(sparkle)"
+      },
+      {
+        "command": "git-ai-commit.setApiKey",
+        "title": "AI: Set AI API Key"
       }
-    ]
-  }
-},
+    ],
+    "menus": {
+      "scm/title": [
+        {
+          "command": "git-ai-commit.generateCommit",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AI Commit",
+      "properties": {
+        "aiCommit.customPrompt": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Additional instructions appended to the AI prompt before generating commit messages."
+        }
+      }
+    }
+  },
   "scripts": {
     "vscode:prepublish": "npm run package",
     "compile": "npm run check-types && npm run lint && node esbuild.js",

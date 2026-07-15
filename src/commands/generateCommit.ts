@@ -6,6 +6,7 @@ import { getRepository, getStagedDiff } from "../git";
 import { buildPrompt } from "../prompt";
 import { sanitizeCommitMessage } from "../sanitize";
 import { getApiKey } from "../secret";
+import { getCustomPrompt } from "../config";
 
 export function registerGenerateCommitCommand(
     context: vscode.ExtensionContext
@@ -42,7 +43,12 @@ export function registerGenerateCommitCommand(
 
                         const processedDiff = preprocessDiff(diff);
 
-                        const prompt = buildPrompt(processedDiff);
+                        const customPrompt = getCustomPrompt();
+
+                        const prompt = buildPrompt(
+                            processedDiff,
+                            customPrompt
+                        );
 
                         const apiKey = await getApiKey(context);
 

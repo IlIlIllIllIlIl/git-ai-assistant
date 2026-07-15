@@ -1,4 +1,7 @@
-export function buildPrompt(diff: string): string {
+export function buildPrompt(
+    diff: string,
+    customPrompt: string
+): string {
     return `
 You are an expert software engineer specializing in writing high-quality Git commit messages.
 
@@ -25,7 +28,14 @@ fix: prevent null repository access
 docs: update installation guide
 refactor: simplify Git diff parsing
 
-Git diff:
+${
+    customPrompt.trim()
+        ? `Additional instructions:
+${customPrompt}
+
+`
+        : ""
+}Git diff:
 ${diff}
 `.trim();
 }
