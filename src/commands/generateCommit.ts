@@ -7,6 +7,8 @@ import { buildPrompt } from "../prompt";
 import { sanitizeCommitMessage } from "../sanitize";
 import { getApiKey } from "../secret";
 import { getCustomPrompt } from "../config";
+import { createProvider } from "../ai/factory";
+import { getProvider } from "../config";
 
 export function registerGenerateCommitCommand(
     context: vscode.ExtensionContext
@@ -63,7 +65,12 @@ export function registerGenerateCommitCommand(
                             message: "Generating commit message..."
                         });
 
-                        const provider = new GeminiProvider(apiKey);
+                        const providerName = getProvider();
+
+                        const provider = createProvider(
+                            providerName,
+                            apiKey
+                        );
 
                         const rawMessage =
                             await provider.generateCommitMessage(prompt);
