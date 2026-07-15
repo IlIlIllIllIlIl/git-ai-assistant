@@ -1,17 +1,18 @@
 import * as vscode from "vscode";
 
 import { saveApiKey } from "../secret";
-import { getProvider } from "../config";
 
 export function registerSetApiKeyCommand(
-    context: vscode.ExtensionContext
+    context: vscode.ExtensionContext,
+    provider: "gemini" | "openai",
+    command: string
 ): vscode.Disposable {
     return vscode.commands.registerCommand(
-        "git-ai-commit.setApiKey",
+        command,
         async () => {
             const apiKey = await vscode.window.showInputBox({
-                title: "AI API Key",
-                prompt: "Enter your Gemini API Key",
+                title: `${provider} API Key`,
+                prompt: `Enter your ${provider} API Key`,
                 password: true,
                 ignoreFocusOut: true,
             });
@@ -20,8 +21,6 @@ export function registerSetApiKeyCommand(
                 return;
             }
 
-            const provider = getProvider();
-
             await saveApiKey(
                 context,
                 provider,
@@ -29,7 +28,7 @@ export function registerSetApiKeyCommand(
             );
 
             vscode.window.showInformationMessage(
-                "API Key saved."
+                `${provider} API Key saved.`
             );
         }
     );

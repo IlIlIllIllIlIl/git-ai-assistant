@@ -19,8 +19,17 @@
         "icon": "$(sparkle)"
       },
       {
-        "command": "git-ai-commit.setApiKey",
-        "title": "AI: Set AI API Key"
+        "command": "git-ai-commit.setGeminiApiKey",
+        "title": "AI: Set Gemini API Key"
+      },
+      {
+        "command": "git-ai-commit.setOpenAIApiKey",
+        "title": "AI: Set OpenAI API Key"
+      },
+      {
+        "command": "git-ai-commit.generatePrDescription",
+        "title": "AI: Generate PR Description",
+        "icon": "$(note)"
       }
     ],
     "menus": {
