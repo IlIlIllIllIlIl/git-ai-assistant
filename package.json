@@ -16,6 +16,10 @@
       {
         "command": "git-ai-commit.generateCommit",
         "title": "AI: Generate Commit Message"
+      },
+      {
+        "command": "git-ai-commit.setApiKey",
+        "title": "AI: Set OpenAI API Key"
       }
     ]
   },

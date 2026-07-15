@@ -1,63 +1,72 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
-
-//console.log("🔥 Extension activated");
-import * as vscode from 'vscode';
-
-import { exec } from "child_process";
-import { promisify } from "util";
+import * as vscode from "vscode";
 
 import { getRepository, getStagedDiff } from "./git";
 import { buildPrompt } from "./prompt";
+import { saveApiKey } from "./secret";
 
-const execAsync = promisify(exec);
-
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext) {
+    console.log('Congratulations, your extension "git-ai-commit" is now active!');
 
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
-	console.log('Congratulations, your extension "git-ai-commit" is now active!');
+    // Generate Commit
+    const disposable = vscode.commands.registerCommand(
+        "git-ai-commit.generateCommit",
+        async () => {
+            try {
+                const repository = await getRepository();
+                const diff = await getStagedDiff(repository);
 
-	// The command has been defined in the package.json file
-	// Now provide the implementation of the command with registerCommand
-	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand(
-		'git-ai-commit.generateCommit',
-		async () => {
-			try {
-				const repository = await getRepository();
-				const diff = await getStagedDiff(repository);
-				const prompt = buildPrompt(diff);
+                if (!diff.trim()) {
+                    vscode.window.showInformationMessage(
+                        "No staged changes."
+                    );
+                    return;
+                }
 
-				console.log(prompt);
+                const prompt = buildPrompt(diff);
 
-				if (!diff.trim()) {
-					vscode.window.showInformationMessage(
-						"No staged changes."
-					);
-					return;
-				}
+                console.log(prompt);
 
-				vscode.window.showInformationMessage(
-					`Diff length: ${diff.length} characters`
-				);
+                vscode.window.showInformationMessage(
+                    `Diff length: ${diff.length} characters`
+                );
 
-				console.log(diff);
+            } catch (error) {
+                vscode.window.showErrorMessage(
+                    error instanceof Error
+                        ? error.message
+                        : "Unknown error"
+                );
+            }
+        }
+    );
 
-			} catch (error) {
-				vscode.window.showErrorMessage(
-					error instanceof Error
-						? error.message
-						: "Unknown error"
-				);
-			}
-		}
-	);
+    // Set OpenAI API Key
+    const setApiKeyDisposable = vscode.commands.registerCommand(
+        "git-ai-commit.setApiKey",
+        async () => {
+            const apiKey = await vscode.window.showInputBox({
+                title: "OpenAI API Key",
+                prompt: "Enter your OpenAI API Key",
+                password: true,
+                ignoreFocusOut: true,
+            });
 
-	context.subscriptions.push(disposable);
+            if (!apiKey) {
+                return;
+            }
+
+            await saveApiKey(context, apiKey);
+
+            vscode.window.showInformationMessage(
+                "API Key saved."
+            );
+        }
+    );
+
+    context.subscriptions.push(
+        disposable,
+        setApiKeyDisposable
+    );
 }
 
-// This method is called when your extension is deactivated
-export function deactivate() { }
+export function deactivate() {}
