@@ -79,7 +79,7 @@ Built-in retry logic automatically handles temporary API failures such as rate l
 ## 🚀 Getting Started
 
 1. Install the extension.
-2. Set your API key.
+2. Set your API key. (Cmd + Shift + P, Search - AI: SET, Choose Gemini or Chagpt)
 3. Stage your changes.
 4. Run one of the following commands:
 

@@ -2,7 +2,7 @@
   "name": "git-ai-assistant-powerful",
   "displayName": "Git AI Assistant - AI Commit & AI Pull Request",
   "description": "AI-powered Git assistant for commit messages, PR descriptions, and more.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "icon": "images/CommitPilotAICON-removedBG.png",
   "publisher": "Kitokyu",
   "engines": {
