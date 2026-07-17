@@ -22,7 +22,10 @@
       {
         "command": "git-ai-commit.generateCommit",
         "title": "AI: Generate Commit Message",
-        "icon": "$(sparkle)"
+        "icon": {
+          "light": "images/LightModeCommitPilotGenIcon.png",
+          "dark": "images/DarkModeCommitPilotGenIcon.png"
+        }
       },
       {
         "command": "git-ai-commit.setGeminiApiKey",
@@ -60,8 +63,7 @@
           "default": "gemini",
           "enum": [
             "gemini",
-            "openai",
-            "ollama"
+            "openai"
           ],
           "markdownDescription": "AI provider used to generate commit messages."
         },
@@ -69,6 +71,11 @@
           "type": "boolean",
           "default": false,
           "markdownDescription": "Ask for additional instructions before generating AI output."
+        },
+        "aiCommit.prCustomPrompt": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Additional instructions appended to the AI prompt before generating PR descriptions."
         }
       }
     }

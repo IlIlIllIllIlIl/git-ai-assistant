@@ -6,6 +6,13 @@ export function getCustomPrompt(): string {
     return config().get<string>("customPrompt", "");
 }
 
+export function getPrCustomPrompt(): string {
+    return config().get(
+        "prCustomPrompt",
+        ""
+    );
+}
+
 export function getProvider(): string {
     return config().get<string>("provider", "gemini");
 }

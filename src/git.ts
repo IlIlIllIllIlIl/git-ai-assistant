@@ -62,3 +62,46 @@ export async function getStagedDiff(
 
     return stdout;
 }
+
+export async function getBranchDiff(
+    repository: Repository,
+    baseBranch: string
+): Promise<string> {
+    const { stdout } = await execAsync(
+        `git diff ${baseBranch}...HEAD`,
+        {
+            cwd: repository.rootUri.fsPath,
+        }
+    );
+
+    return stdout;
+}
+
+export async function getBranches(
+    repository: Repository
+): Promise<string[]> {
+    const { stdout } = await execAsync(
+        "git for-each-ref --format='%(refname:short)' refs/heads",
+        {
+            cwd: repository.rootUri.fsPath,
+        }
+    );
+
+    return stdout
+        .split("\n")
+        .map(branch => branch.trim())
+        .filter(Boolean);
+}
+
+export async function getCurrentBranch(
+    repository: Repository
+): Promise<string> {
+    const { stdout } = await execAsync(
+        "git branch --show-current",
+        {
+            cwd: repository.rootUri.fsPath,
+        }
+    );
+
+    return stdout.trim();
+}
