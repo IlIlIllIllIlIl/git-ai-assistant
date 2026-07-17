@@ -1,9 +1,10 @@
 {
-  "name": "git-ai-assistant",
-  "displayName": "Git AI Assistant",
+  "name": "git-ai-assistant-powerful",
+  "displayName": "Git AI Assistant - AI Commit & AI Pull Request",
   "description": "AI-powered Git assistant for commit messages, PR descriptions, and more.",
-  "version": "0.0.2",
+  "version": "0.1.1",
   "icon": "images/CommitPilotAICON-removedBG.png",
+  "publisher": "Kitokyu",
   "engines": {
     "vscode": "^1.125.0"
   },
@@ -12,11 +13,22 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/IlIlIllIllIlIl/git-ai-commit.git"
+    "url": "https://github.com/IlIlIllIllIlIl/git-ai-assistant.git"
   },
   "license": "MIT",
   "activationEvents": [],
   "main": "./dist/extension.js",
+  "keywords": [
+    "git",
+    "commit",
+    "ai",
+    "openai",
+    "gemini",
+    "pull request",
+    "pr",
+    "conventional commits",
+    "github"
+  ],
   "contributes": {
     "commands": [
       {

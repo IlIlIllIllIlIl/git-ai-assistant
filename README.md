@@ -1,4 +1,4 @@
-# Git AI Assistant
+# Git AI Assistant - AI Commit & AI Pull Request
 
 Stop wasting time writing commit messages and Pull Request descriptions.
 
@@ -7,6 +7,12 @@ Stop wasting time writing commit messages and Pull Request descriptions.
 Whether you're working solo or on a team, you can go from code changes to a polished commit and PR in seconds.
 
 ---
+
+## 🎬 Demo
+
+![Demo](images/AICommitDemo.gif)
+
+![Demo](images/AIPRDemo.gif)
 
 ## ✨ Features
 
