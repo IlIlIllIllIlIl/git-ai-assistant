@@ -3,3 +3,19 @@ dist
 node_modules
 .vscode-test/
 *.vsix
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode-test/
+
+# Environment
+.env
+.env.*
