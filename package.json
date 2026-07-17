@@ -1,7 +1,7 @@
 {
-  "name": "git-ai-commit",
-  "displayName": "git-ai-commit",
-  "description": "AI-powered Git commit message generator",
+  "name": "git-ai-assistant",
+  "displayName": "Git AI Assistant",
+  "description": "AI-powered Git assistant for commit messages, PR descriptions, and more.",
   "version": "0.0.2",
   "icon": "images/CommitPilotAICON-removedBG.png",
   "engines": {
