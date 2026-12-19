@@ -17,6 +17,7 @@ Whether you're working solo or on a team, you can go from code changes to a poli
 ## ✨ Features
 
 ### 🤖 AI Commit Messages
+
 Generate clean, Conventional Commit messages based on your staged changes.
 
 Examples:
@@ -79,7 +80,7 @@ Built-in retry logic automatically handles temporary API failures such as rate l
 ## 🚀 Getting Started
 
 1. Install the extension.
-2. Set your API key. (Cmd + Shift + P, Search - AI: SET, Choose Gemini or Chagpt)
+2. Set your API key. (Cmd + Shift + P, Search - AI: SET, Choose Gemini or Chatgpt)
 3. Stage your changes.
 4. Run one of the following commands:
 
@@ -92,10 +93,10 @@ That's it.
 
 ## ⚙️ Extension Settings
 
-| Setting | Description |
-|---------|-------------|
-| `aiCommit.provider` | Select the AI provider |
-| `aiCommit.customPrompt` | Default prompt applied to every generation |
+| Setting                              | Description                                  |
+| ------------------------------------ | -------------------------------------------- |
+| `aiCommit.provider`                  | Select the AI provider                       |
+| `aiCommit.customPrompt`              | Default prompt applied to every generation   |
 | `aiCommit.askAdditionalInstructions` | Ask for extra instructions before generating |
 
 ---
